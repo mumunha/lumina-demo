@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumina • O jardim da Luz</title><meta name="description" content="Brinque com a Luz, ajude os amigos e faça seu jardim florescer. Cinco aventuras narradas para crianças.">
+<style>
+@font-face{font-family:Nunito;src:url(nunito.woff2);font-weight:200 1000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#d8f1e9;font:800 18px/1.26 Nunito,system-ui;color:#164c50;display:grid;place-items:center;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;font-weight:1000}
+button:active{scale:.94}button:focus-visible{outline:4px solid #004d7e;outline-offset:4px}
+svg{display:block;width:100%;overflow:visible}
+main{position:relative;width:min(100%,54dvh,490px);height:min(100dvh,960px);min-height:590px;isolation:isolate;overflow:hidden;background:#97ddff;container-type:inline-size;user-select:none}
+@media(min-width:560px){main{border-radius:32px;box-shadow:0 16px 65px #26585830}}
+@media(max-width:559px) and (orientation:portrait){main{width:100%}}
+@media(orientation:landscape) and (max-height:590px){main{width:330px}}
+#play,.land{position:absolute;inset:0}.land{height:100%;overflow:hidden}
+.hud{position:absolute;top:max(2.5%,env(safe-area-inset-top));left:5%;width:90%;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.round,.parents{background:#fffffff2;border-radius:50px;box-shadow:0 4px #1d667529;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;min-width:46px;color:#19655f}.round svg{width:25px}.parents{padding:0 14px;font-size:15px}.parents svg{width:19px}
+.title{position:absolute;top:13%;width:100%;text-align:center;transform:rotate(-3deg);line-height:1}.title b{font-size:21cqw;letter-spacing:-1.45cqw;color:#098879;-webkit-text-stroke:2.9cqw white;paint-order:stroke fill;filter:drop-shadow(0 6px #276b7c38);font-weight:1000}.title b i{font-style:normal;color:#ffac27}.title div{margin-top:3.4cqw;color:#195866;font-size:5cqw;font-weight:1000;letter-spacing:.15cqw}
+.actor,.prop,.light,.reward{position:absolute;translate:-50% -50%;pointer-events:none}
+.light{animation:float 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 #38341812)}
+.actor svg{transform-origin:50% 95%;animation:breathe 3s ease-in-out infinite}.actor:nth-child(odd) svg{animation-delay:-1.3s}
+.joy svg{animation:hop .6s ease-in-out 3}
+@keyframes breathe{50%{transform:scale(1.016,.977)}}
+@keyframes float{50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes hop{50%{transform:translateY(-17px) rotate(4deg)}}
+.cta{position:absolute;bottom:max(9%,env(safe-area-inset-bottom));left:17%;width:66%;height:9%;min-height:55px;max-height:84px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffdf57,#ffc133);color:#693c14;border-radius:50px;box-shadow:inset 0 4px #ffef9a,0 7px #e38521,0 11px #316d6536;font-size:7cqw;border:3px solid #fffae6;animation:appear .4s ease-out}
+.cta svg{width:8cqw}.cta.next{width:26%;left:37%;bottom:6%;background:#ffcf38}.next svg{width:11cqw}
+@keyframes appear{from{scale:.4;opacity:0}}
+.bubble{position:absolute;left:6%;width:88%;top:max(11.5%,calc(env(safe-area-inset-top) + 60px));min-height:14%;border-radius:26px;background:#fffef7;padding:4cqw 4cqw 4cqw 25cqw;font-size:4.65cqw;line-height:1.23;text-align:left;box-shadow:0 6px #297c8b28}
+.bubble .light{width:33%;left:11%;top:50%}.bubble small{font-size:3.5cqw;display:flex;color:#167e72;gap:5px;align-items:center;margin-top:5px}.bubble small svg{width:4cqw}
+.flowers{display:flex;gap:1cqw;align-items:center}.flowers svg{width:8cqw}
+.toy{position:absolute;translate:-50% -50%;width:25%;aspect-ratio:1;display:grid;place-items:center;background:#fffced;border:4px solid white;border-radius:50%;box-shadow:0 6px #e4c789,0 11px #44763947;animation:appear .35s both}
+.toy svg{width:80%;filter:drop-shadow(0 4px 0 #553e2423);animation:float 3s infinite}
+.toy.free{box-shadow:none;border:none;background:none;width:22%}.free svg{filter:drop-shadow(0 0 7px #fff9af)}
+.hint{position:absolute;top:77%;left:58%;width:52%;pointer-events:none;animation:tap 1s infinite;filter:drop-shadow(0 3px 1px #30403f44)}.hint svg{width:100%;animation:none}
+@keyframes tap{50%{transform:translate(5px,10px) scale(.85)}}
+.spark{position:absolute;pointer-events:none;animation:burst 1.7s ease-out both}
+@keyframes burst{0%{translate:0 20px;scale:0}35%{scale:1}100%{translate:var(--dx) -190px;opacity:0;rotate:80deg}}
+.reward{animation:appear .7s both}.reward svg{animation:float 2s infinite}
+#family:empty{display:none}#family{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#144a54a6;padding:5%}.panel{background:#fffffa;padding:22px;border-radius:28px;font-size:16px;max-height:95%;overflow:auto;user-select:text;width:100%}.panel h2{margin:0}.panel button,.panel input{display:block;width:100%;padding:12px;border-radius:16px;background:#def4ef;margin-top:12px}.panel .main{color:white;background:#087c6c}.panel input{background:white;border:2px solid #98c9c3}.panel small{display:block;margin:12px 0;font-size:14px}.panel p{line-height:1.4}
+
+.bouncing{animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translate(-36%,0) rotate(-30deg)}25%,75%{transform:translateY(-53%)}50%{transform:translate(36%,0) rotate(30deg)}}
+.pouring{rotate:38deg;animation:appear .3s}.drop{position:absolute;top:40%;width:2%;aspect-ratio:.7;border-radius:60% 40% 50% 50%;background:#169cec;animation:rain .8s 3 both;pointer-events:none}
+@keyframes rain{from{opacity:0;translate:-4cqw -2cqw}40%{opacity:1}to{opacity:0;translate:2cqw 18cqw}}
+.rest{background:#fffbe7;box-shadow:0 5px #498e66}
+@media(max-aspect-ratio:1/2){.title{top:14%}}
+@media(min-aspect-ratio:9/16) and (orientation:portrait){.bubble{font-size:4.25cqw;padding-block:2.6cqw}.title{top:12%}.title b{font-size:19cqw}.title div{margin-top:2cqw}.actor{scale:.9}.toy{scale:.93}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.spark,.drop{display:none}}
+</style></head><body><main><div id="play"></div><div id="family"></div></main><audio id="voice" playsinline preload="auto" src="00.mp3"></audio><script src="app.js"></script></body></html>
